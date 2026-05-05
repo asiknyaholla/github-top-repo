@@ -1,0 +1,41 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #ece9e6, #ffffff);
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    background: black;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+.repo {
+    background: #f9f9f9;
+    margin: 10px auto;
+    width: 300px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px lightgray;
+}
+
+.stats p {
+    margin: 5px;
+}

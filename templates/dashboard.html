@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Explorer Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Welcome {{ user.username }}</h1>
+
+<form action="/github" method="POST">
+    <input type="text" name="username" placeholder="Enter GitHub username">
+    <button type="submit">Search</button>
+</form>
+
+{% if github %}
+<div class="card">
+    <img src="{{ github.avatar_url }}" width="120">
+    <h2>{{ github.name }}</h2>
+    <p>{{ github.bio }}</p>
+
+    <div class="stats">
+        <p>📦 Repos: {{ github.public_repos }}</p>
+        <p>👥 Followers: {{ github.followers }}</p>
+        <p>⭐ Following: {{ github.following }}</p>
+    </div>
+</div>
+
+<h2>🔥 Top Repositories</h2>
+
+{% for repo in repos %}
+<div class="repo">
+    <h3>{{ repo.name }}</h3>
+    <p>⭐ Stars: {{ repo.stargazers_count }}</p>
+    <a href="{{ repo.html_url }}" target="_blank">View Repo</a>
+</div>
+{% endfor %}
+
+{% endif %}
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
